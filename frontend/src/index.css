@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Design tokens: Tailwind v4 reads these and generates classes like bg-brand-600, text-ink-500 */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-brand-800: #3730a3;
+  --color-brand-900: #312e81;
+
+  --animate-fade-in: fade-in 0.25s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-slate-50 text-slate-800 antialiased; }
+
+/* Markdown inside AI chat bubbles */
+.chat-markdown p { @apply my-2 leading-relaxed; }
+.chat-markdown p:first-child { @apply mt-0; }
+.chat-markdown p:last-child { @apply mb-0; }
+.chat-markdown ul { @apply my-2 list-disc pl-5 space-y-1; }
+.chat-markdown ol { @apply my-2 list-decimal pl-5 space-y-1; }
+.chat-markdown strong { @apply font-semibold text-slate-900; }
+.chat-markdown code { @apply rounded bg-slate-100 px-1 py-0.5 text-[13px]; }
+.chat-markdown a { @apply text-brand-600 underline; }
+
+.typing-dot { animation: typing 1.2s infinite ease-in-out; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}

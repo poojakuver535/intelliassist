@@ -1,0 +1,24 @@
+# Test profile: in-memory H2 (MySQL compatibility mode) so tests run without a MySQL server.
+# These values are test-only placeholders, not real secrets.
+spring:
+  datasource:
+    url: jdbc:h2:mem:intelliassist;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: test-secret-key-that-is-long-enough-for-hs256-signing
+    expiration-ms: 3600000
+  admin:
+    email: admin@test.local
+    password: AdminPass123
+    full-name: Test Admin
+  gemini:
+    api-key: ""
+  rag:
+    min-score: 0.05
